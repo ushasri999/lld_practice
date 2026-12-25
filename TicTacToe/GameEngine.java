@@ -1,5 +1,13 @@
 package TicTacToe;
-public class Main {
+
+
+import TicTacToe.boards.TicTacToeBoard;
+import TicTacToe.game.Board;
+import TicTacToe.game.GameResult;
+import TicTacToe.game.Move;
+import TicTacToe.game.Player;
+
+public class GameEngine {
     public static void main(String[] args) {
         
     }
@@ -13,15 +21,15 @@ public class Main {
     }
 
     public GameResult isComplete(Board board) {
-        if(board instanceof TikTacToeBoard) {
-            TikTacToeBoard board1 = (TikTacToeBoard) board;
+        if(board instanceof TicTacToeBoard) {
+            TicTacToeBoard board1 = (TicTacToeBoard) board;
             String firstChar = "-";
 
             boolean rowComplete = true;
             for (int i = 0; i < 3; i++) {
-                firstChar = board1.cells[i][0];
+                firstChar = board1.getCell(i, 0);
                 for(int j = 1; j < 3; j++) {
-                    if(!board1.cells[i][i].equals(firstChar)) {
+                    if(!(board1.getCell(i, j)).equals(firstChar)) {
                         rowComplete = false;
                         break;
                     }
@@ -38,9 +46,9 @@ public class Main {
 
             boolean colComplete = true;
             for (int j = 0; j < 3; j++) {
-                firstChar = board1.cells[0][j];
+                firstChar = board1.getCell(0, j);
                 for(int i = 1; i < 3; i++) {
-                    if(!board1.cells[i][j].equals(firstChar)) {
+                    if((board1.getCell(i, j)).equals(firstChar)) {
                         colComplete = false;
                     }
                 }
@@ -56,8 +64,8 @@ public class Main {
 
             boolean diagComplete = true;
             for (int i = 0; i < 3; i++) {
-                firstChar = board1.cells[0][0];
-                if(!board1.cells[i][i].equals(firstChar)) {
+                firstChar = board1.getCell(0, 0);
+                if(!(board1.getCell(i, i)).equals(firstChar)) {
                     diagComplete = false;
                 }
             }
@@ -68,8 +76,8 @@ public class Main {
 
             boolean revDiagComplete = true;
             for (int i = 0; i < 3; i++) {
-                firstChar = board1.cells[0][2];
-                if(!board1.cells[i][2 - i].equals(firstChar)) {
+                firstChar = board1.getCell(0, 2);
+                if(!(board1.getCell(i, 2 - i)).equals(firstChar)) {
                     revDiagComplete = false;
                 }
             }
@@ -81,7 +89,7 @@ public class Main {
             int countOfFilledCells = 0;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 3; j++) {
-                    if(board1.cells[i][j] != null) {
+                    if(board1.getCell(i, j) != null) {
                         countOfFilledCells++;
                     }
                 } 
@@ -95,31 +103,5 @@ public class Main {
         } else {
             return new GameResult(false, "-");
         }
-    }
-}
-
-class Board {
-
-}
-
-class TikTacToeBoard extends Board {
-    String cells[][] = new String[3][3];
-}
-
-class Player {
-
-}
-
-class Move {
-
-}
-
-class GameResult {
-    boolean isOver;
-    String winner;
-
-    public GameResult(boolean isOver, String winner) {
-        this.isOver = isOver;
-        this.winner = winner;
     }
 }

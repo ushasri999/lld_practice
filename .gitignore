@@ -1,0 +1,8 @@
+# Compiled Java files
+*.class
+
+# IntelliJ IDEA
+.idea/
+
+# Build output
+out/
